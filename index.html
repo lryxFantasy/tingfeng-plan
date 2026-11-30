@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>听风</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%239bc5b2'/%3E%3Cstop offset='1' stop-color='%23477c6a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 33l9 9 19-22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f5f2;--panel:rgba(255,255,255,.76);--panel-solid:#fff;--text:#24302c;--muted:#7d8985;
+  --line:#e5ebe8;--accent:#4f8c78;--accent2:#79ad98;--work:#5c8ee6;--meeting:#9676d4;--repeat:#d99a55;
+  --danger:#bd7373;--paused:#9a8f7a;--shadow:0 24px 70px rgba(47,76,66,.085);--radius:20px;
+}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;color:var(--text);background:
+ radial-gradient(circle at 8% -8%,rgba(169,207,190,.30),transparent 36%),
+ radial-gradient(circle at 105% 105%,rgba(177,190,218,.22),transparent 38%),
+ linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%),var(--bg);overflow:hidden;letter-spacing:.01em}
+button,input,select,textarea{font:inherit}.app{height:100vh;display:grid;grid-template-columns:264px 1fr;gap:16px;padding:16px}
+.sidebar,.main{background:var(--panel);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.sidebar{border-radius:28px;padding:24px 16px;display:flex;flex-direction:column;overflow:hidden}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#9bc5b2,#477c6a);display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 12px 28px rgba(63,125,105,.20)}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:4px 0 0}.nav-title{font-size:12px;color:#96a29e;padding:8px 13px;text-transform:uppercase;letter-spacing:1px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border-radius:14px;color:#53615c;cursor:pointer;text-align:left;transition:.2s}.nav button:hover{background:#edf4f1;transform:translateX(2px)}.nav button.active{background:linear-gradient(90deg,#e8f2ed,#edf5f1);color:#326d59;font-weight:700;box-shadow:inset 0 0 0 1px rgba(116,166,145,.10)}.nav-icon{width:25px;text-align:center;font-size:17px}.count{margin-left:auto;color:#91a09b;font-size:12px;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:999px}.legend{margin-top:auto;padding:16px 12px 4px;border-top:1px solid var(--line)}.legend-row{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:10px}.dot{width:8px;height:8px;border-radius:50%}
+.main{border-radius:28px;min-width:0;overflow:hidden;display:flex;flex-direction:column}.topbar{padding:28px 32px 17px;display:flex;align-items:center;gap:16px}.title-wrap{min-width:210px}.title-wrap h2{margin:0;font-size:27px;letter-spacing:-.5px}.title-wrap p{margin:5px 0 0;color:var(--muted);font-size:13px}.search{flex:1;max-width:520px;margin-left:auto;position:relative}.search input{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.72);padding:12px 42px;border-radius:14px;outline:0;transition:.2s}.search input:focus{border-color:#91b9aa;box-shadow:0 0 0 4px rgba(79,140,120,.09)}.search span{position:absolute;left:15px;top:11px;color:#91a09b}.icon-btn{border:1px solid var(--line);width:43px;height:43px;border-radius:14px;background:rgba(255,255,255,.72);cursor:pointer;color:#65746f;transition:.2s}.icon-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(61,91,81,.10)}
+.content{padding:0 32px 32px;overflow:auto}.content::-webkit-scrollbar{width:8px}.content::-webkit-scrollbar-thumb{background:#d5dfdb;border-radius:10px}.quick-add{display:grid;grid-template-columns:minmax(260px,1fr) 132px 150px 48px;gap:10px;padding:14px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px rgba(55,82,73,.055)}.field{border:1px solid transparent;background:#f5f8f7;border-radius:12px;padding:11px 13px;outline:0;color:var(--text)}.field:focus{border-color:#9abdad;background:#fff}.add-btn{border:0;border-radius:13px;background:linear-gradient(145deg,#5f9a85,#3f7d69);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 9px 16px rgba(63,125,105,.22);transition:.2s}.add-btn:hover{transform:translateY(-2px) scale(1.02)}.project-manage-btn{border:1px solid var(--line);border-radius:11px;background:#f5f8f7;color:#65746f;cursor:pointer;font-size:18px}.project-manage-btn:hover{background:#fff;color:var(--accent);border-color:#bfd3ca}.project-tag{display:inline-flex;align-items:center;max-width:180px;padding:3px 8px;border-radius:999px;background:#edf3f7;color:#607b8b;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.project-list{display:grid;gap:9px;max-height:300px;overflow:auto;margin-top:14px}.project-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#f7f9f8}.project-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-delete{border:0;background:#faecec;color:#a75c5c;border-radius:9px;padding:6px 10px;cursor:pointer}.project-add-row{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}.project-add-row input{border:1px solid var(--line);background:#f6f8f7;border-radius:12px;padding:11px 12px;outline:0}.project-add-row button{border:0;border-radius:11px;background:var(--accent);color:#fff;padding:0 16px;cursor:pointer}
+.toolbar{display:flex;align-items:center;gap:9px;margin:18px 0 12px}.chip{border:1px solid var(--line);background:rgba(255,255,255,.66);border-radius:999px;padding:8px 13px;color:#65746f;font-size:13px;cursor:pointer}.chip.active{background:#dfeee8;color:#376f5c;border-color:#cde3da}.spacer{flex:1}.section{margin-top:14px}.section-head{display:flex;align-items:center;gap:10px;padding:8px 5px;color:#5d6b66;font-size:14px;font-weight:700}.section-head .num{font-weight:500;color:#9aa7a2}.task{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto auto 42px;align-items:center;gap:12px;background:rgba(255,255,255,.78);border:1px solid rgba(226,234,230,.94);border-radius:18px;padding:14px 14px;margin:9px 0;box-shadow:0 6px 18px rgba(54,78,70,.055);transition:.22s;overflow:hidden}.task:before{content:"";position:absolute;left:0;top:15%;height:70%;width:4px;border-radius:0 4px 4px 0;background:var(--cat)}.task:hover{transform:translateY(-2px) scale(1.002);background:rgba(255,255,255,.96);box-shadow:0 15px 34px rgba(54,78,70,.095)}.check{width:23px;height:23px;border:2px solid var(--cat);border-radius:50%;background:transparent;cursor:pointer;position:relative;transition:.2s}.check:hover{background:color-mix(in srgb,var(--cat) 15%,white);transform:scale(1.08)}.task-title{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{margin-top:5px;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.badge{padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--cat) 12%,white);color:var(--cat);font-size:12px}.date{font-size:13px;color:#70807a;min-width:82px}.date.overdue{color:var(--danger)}.pause-btn,.more-btn{border:0;background:transparent;color:#9aa6a2;cursor:pointer;border-radius:9px;padding:8px}.pause-btn:hover,.more-btn:hover{background:#edf2f0;color:#4c5e57}.task.done{opacity:.66}.task.done .check{background:var(--accent);border-color:var(--accent)}.task.done .check:after{content:"✓";color:#fff;position:absolute;left:4px;top:-2px;font-weight:800}.task.done .task-title{text-decoration:line-through}.empty{padding:60px 20px;text-align:center;color:#91a09b}.empty .leaf{font-size:42px;margin-bottom:12px;filter:saturate(.6)}
+.completed-toggle{margin-top:20px;border-top:1px solid var(--line);padding:16px 4px;display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700;color:#5e6d67}.completed-list.hidden{display:none}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(37,49,46,.16);opacity:0;pointer-events:none;transition:.25s;z-index:9}.drawer-backdrop.show{opacity:1;pointer-events:auto}.drawer{position:fixed;right:18px;top:18px;bottom:18px;width:min(410px,calc(100vw - 36px));background:rgba(255,255,255,.96);border:1px solid #fff;border-radius:26px;box-shadow:0 22px 70px rgba(34,56,49,.22);z-index:10;padding:25px;transform:translateX(calc(100% + 40px));transition:.3s cubic-bezier(.22,.8,.2,1);overflow:auto}.drawer.show{transform:none}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h3{margin:0;font-size:21px}.drawer label{display:block;font-size:12px;color:#7c8a85;margin:20px 0 7px}.drawer input,.drawer select,.drawer textarea{width:100%;border:1px solid var(--line);background:#f6f8f7;border-radius:12px;padding:12px;outline:0}.drawer textarea{min-height:95px;resize:vertical}.drawer-actions{display:flex;gap:10px;margin-top:24px}.primary,.secondary,.danger{border:0;padding:11px 16px;border-radius:12px;cursor:pointer}.primary{background:var(--accent);color:#fff;flex:1}.secondary{background:#edf2f0;color:#50605a}.danger{background:#faecec;color:#a75c5c}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#283d36;color:#fff;border-radius:999px;padding:10px 17px;font-size:13px;transition:.25s;z-index:30}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:800px){.app{grid-template-columns:74px 1fr;padding:9px;gap:9px}.sidebar{padding:16px 8px}.brand div:last-child,.nav button span:not(.nav-icon),.nav-title,.legend{display:none}.brand{padding:0 7px 22px}.nav button{justify-content:center}.count{display:none}.main{border-radius:21px}.topbar{padding:18px}.title-wrap{min-width:0}.title-wrap p{display:none}.search{display:none}.content{padding:0 16px 20px}.quick-add{grid-template-columns:1fr 105px 42px 45px}.quick-add input[type=date],#quick-project{display:none}.task{grid-template-columns:34px minmax(0,1fr) 42px}.task>.badge,.task>.date{display:none}}
+
+.data-btn{border:1px solid rgba(103,132,122,.16);height:43px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.68);color:#5e6e68;cursor:pointer;transition:.22s;white-space:nowrap;font-size:13px}.data-btn span{margin-left:7px;color:#4f8c78}.data-btn:hover{transform:translateY(-2px);background:#fff;border-color:#cddbd5;box-shadow:0 10px 24px rgba(61,91,81,.09)}
+.ai-tip{display:flex;align-items:center;gap:10px;margin:12px 2px 4px;padding:10px 13px;border-radius:14px;background:linear-gradient(90deg,rgba(232,242,237,.72),rgba(243,247,245,.52));color:#6e7c77;font-size:12px}.ai-tip b{color:#477c6a}.ai-tip .spark{width:25px;height:25px;display:grid;place-items:center;border-radius:9px;background:#fff;color:#60917f;box-shadow:0 5px 12px rgba(60,100,84,.08)}
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(34,48,43,.20);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.25s;z-index:40}.modal.show{opacity:1;pointer-events:auto}.modal-card{width:min(560px,calc(100vw - 32px));background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:25px;box-shadow:0 30px 90px rgba(33,52,45,.22);transform:translateY(12px) scale(.98);transition:.25s}.modal.show .modal-card{transform:none}.modal-card h3{margin:0 0 8px;font-size:21px}.modal-card p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.7}.import-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option-card{border:1px solid var(--line);background:#f7f9f8;border-radius:16px;padding:16px;text-align:left;cursor:pointer;color:#50605a;transition:.2s}.option-card:hover{background:#fff;border-color:#bfd3ca;transform:translateY(-2px)}.option-card b{display:block;color:#32453e;margin-bottom:5px}.modal-close{margin-top:14px;width:100%;border:0;background:transparent;color:#87938f;padding:9px;cursor:pointer}
+
+/* v1.2 compact list density */
+.section{margin-top:8px}
+.section-head{padding:5px 5px 3px;font-size:13px}
+.task{grid-template-columns:32px minmax(0,1fr) auto auto 36px;gap:9px;border-radius:15px;padding:8px 11px;margin:5px 0;min-height:48px}
+.task:before{top:18%;height:64%;width:3px}
+.check{width:20px;height:20px}
+.task-title{font-size:14px;line-height:1.2}
+.meta{margin-top:3px;gap:7px;font-size:11px;line-height:1.15}
+.badge{padding:3px 8px;font-size:11px}
+.date{font-size:12px;min-width:72px}
+.more-btn{padding:5px}
+.completed-toggle{margin-top:13px;padding:11px 4px;font-size:14px}
+.toolbar{margin:13px 0 8px}
+.ai-tip{margin:9px 2px 2px;padding:8px 12px}
+.quick-add{padding:11px}
+.field{padding:9px 12px}
+.add-btn{font-size:22px}
+
+
+/* v1.3 prevent accidental text selection on clickable UI */
+.nav,button,.chip,.task,.section-head,.completed-toggle,.badge,.date,.brand,.legend,.ai-tip{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+.task,.completed-toggle,.nav button,.chip{cursor:pointer}
+
+
+/* v1.4 workload overview and starred priority */
+.workload{display:grid;grid-template-columns:150px minmax(180px,1fr) auto;align-items:center;gap:18px;margin:12px 0 2px;padding:13px 16px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:17px}
+.workload-title{font-size:13px;font-weight:700;color:#55645f}.workload-title span{display:block;margin-top:3px;font-size:11px;font-weight:500;color:var(--muted)}
+.progress-track{height:8px;background:#e9efec;border-radius:999px;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#7faf9a,#4f8c78);border-radius:inherit;transition:width .35s ease}
+.workload-stats{display:flex;align-items:center;gap:18px;white-space:nowrap}.workload-stat{font-size:11px;color:var(--muted)}.workload-stat b{display:block;margin-bottom:2px;font-size:17px;color:#40514b}
+.task{grid-template-columns:32px minmax(0,1fr) auto auto 36px 36px}
+.star-btn{border:0;background:transparent;color:#9aa6a2;cursor:pointer;border-radius:9px;padding:5px;font-size:23px;line-height:1;transition:.18s;display:grid;place-items:center}
+.star-btn:hover{background:#f3f1e7;color:#c59b31;transform:scale(1.08)}
+.star-btn.active{color:#e0a92d;text-shadow:0 2px 8px rgba(224,169,45,.18)}
+.task.important{background:rgba(255,253,246,.86)}
+@media(max-width:800px){.workload{grid-template-columns:1fr auto;gap:10px}.progress-wrap{grid-column:1/-1;grid-row:2}.workload-stats{gap:12px}.workload-stat b{font-size:15px}.task{grid-template-columns:34px minmax(0,1fr) 36px}.task>.badge,.task>.date,.task>.more-btn{display:none}.star-btn{grid-column:3}}
+
+
+/* v1.5 compact top controls to show more tasks above the fold */
+.quick-add{padding:7px 9px;border-radius:15px;gap:8px}
+.quick-add .field{padding:7px 11px;border-radius:10px;min-height:36px}
+.quick-add .add-btn{height:36px;border-radius:10px;font-size:20px}
+.workload{margin:7px 0 1px;padding:8px 13px;border-radius:14px;gap:14px;min-height:52px}
+.workload-title{font-size:12px;line-height:1.15}.workload-title span{margin-top:2px;font-size:10px}
+.progress-track{height:6px}
+.workload-stats{gap:15px}.workload-stat{font-size:10px}.workload-stat b{font-size:15px;margin-bottom:0;line-height:1.05}
+.toolbar{margin:8px 0 5px}
+@media(max-width:800px){.quick-add{padding:6px}.workload{padding:8px 10px}.workload-stats{gap:10px}}
+
+
+/* v1.6 quote moved to the right side of the view toolbar */
+.toolbar-quote{margin:0;min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;color:#7d8985;font-size:12px;line-height:34px}
+@media(max-width:1100px){.toolbar-quote{max-width:48%}}
+@media(max-width:800px){.toolbar-quote{max-width:55%;font-size:11px;line-height:30px}}
+
+
+/* v1.8 workload moved into the right side of the view toolbar; quote restored to title */
+.toolbar{min-height:44px}
+.workload.workload-inline{display:grid;grid-template-columns:auto minmax(150px,320px) auto;align-items:center;gap:12px;width:min(690px,70%);min-height:0;margin:0;padding:5px 10px;border-radius:13px;box-shadow:none;background:rgba(255,255,255,.55)}
+.workload-inline .workload-title{font-size:11px;white-space:nowrap}.workload-inline .workload-title span{font-size:9px;margin-top:1px}
+.workload-inline .progress-track{height:5px}.workload-inline .workload-stats{gap:11px}.workload-inline .workload-stat{font-size:9px}.workload-inline .workload-stat b{display:inline;margin:0 3px 0 0;font-size:13px}
+@media(max-width:1100px){.workload.workload-inline{width:min(560px,64%);grid-template-columns:auto minmax(90px,1fr) auto}.workload-inline .workload-title span{display:none}}
+@media(max-width:800px){.workload.workload-inline{width:auto;flex:1;grid-template-columns:minmax(70px,1fr) auto;padding:5px 8px}.workload-inline .workload-title{display:none}.workload-inline .workload-stats{gap:7px}.workload-inline .workload-stat{font-size:0}.workload-inline .workload-stat b{font-size:11px}.toolbar .chip{padding:7px 9px}}
+
+/* v1.9 project management and task-project association */
+/* v1.10 inline project picker */
+.quick-task-main{display:flex;align-items:center;min-width:0;background:#f5f8f7;border:1px solid transparent;border-radius:10px;position:relative}.quick-task-main:focus-within{border-color:#9abdad;background:#fff}.quick-title-field{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important}.project-picker{position:relative;align-self:stretch;display:flex;align-items:center}.project-picker-trigger{height:100%;min-width:112px;max-width:160px;border:0;border-right:1px solid var(--line);background:transparent;color:#5d7069;padding:0 10px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}.project-picker-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.picker-arrow{width:7px;height:7px;border-right:1.5px solid #91a09b;border-bottom:1.5px solid #91a09b;transform:rotate(45deg) translateY(-2px);transform-origin:center;flex:0 0 auto;transition:transform .18s ease}.project-dropdown.show~*{} .project-picker:has(.project-dropdown.show) .picker-arrow{transform:rotate(225deg) translate(-1px,-1px)}.project-dropdown{position:absolute;left:0;top:calc(100% + 7px);width:250px;background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:15px;box-shadow:0 18px 45px rgba(39,65,56,.16);padding:7px;z-index:35;display:none}.project-dropdown.show{display:block}.project-dropdown-list{display:grid;gap:3px;max-height:230px;overflow:auto}.project-option{width:100%;display:flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:9px;padding:3px 4px 3px 10px;color:#53645e;cursor:pointer;text-align:left}.project-option:hover,.project-option.active{background:#edf4f1;color:#326d59}.project-option-name{flex:1;min-width:0;padding:6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-option-delete{width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:#a4aeaa;cursor:pointer;font-size:18px;line-height:1}.project-option-delete:hover{background:#faecec;color:#a75c5c}.project-create-entry{width:100%;margin-top:5px;border:0;border-top:1px solid var(--line);background:transparent;color:#477c6a;text-align:left;padding:10px 10px 6px;cursor:pointer;font-weight:600}.project-create-form{display:none;grid-template-columns:1fr auto;gap:6px;padding:6px 3px 2px}.project-create-form.show{display:grid}.project-create-form input{min-width:0;border:1px solid var(--line);border-radius:9px;background:#f6f8f7;padding:8px 9px;outline:0}.project-create-form button{border:0;border-radius:9px;background:var(--accent);color:#fff;padding:0 11px;cursor:pointer}.project-empty{padding:12px 10px;color:#98a39f;font-size:12px}.project-manage-btn{display:none}
+@media(max-width:800px){.quick-add{grid-template-columns:minmax(0,1fr) 42px 45px}.quick-add>select{display:none}.project-picker-trigger{min-width:92px;max-width:110px}.project-dropdown{width:230px}.quick-title-field{display:block!important}}
+/* v1.11 refined CSS chevron icon */
+
+/* v1.12 unified UI and motion polish */
+:root{
+  --ease:cubic-bezier(.2,.72,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --focus:0 0 0 3px rgba(79,140,120,.13);
+  --soft-shadow:0 8px 24px rgba(45,72,63,.075);
+  --float-shadow:0 18px 48px rgba(37,61,53,.14);
+}
+button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease)}
+button:active{transform:translateY(1px)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;box-shadow:var(--focus)}
+
+/* layout surfaces */
+.sidebar,.main{transition:box-shadow .28s var(--ease),border-color .28s var(--ease)}
+.topbar{padding-bottom:15px}.content{scroll-behavior:smooth}
+.quick-add{background:rgba(255,255,255,.84);box-shadow:0 8px 26px rgba(55,82,73,.045);border-color:rgba(221,231,226,.9)}
+.quick-task-main{transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.quick-task-main:focus-within{box-shadow:var(--focus)}
+.field{transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.field:hover{background:#f1f5f3}.field:focus{box-shadow:var(--focus)}
+select.field,select{cursor:pointer}
+
+/* project picker */
+.project-picker-trigger{border-radius:10px 0 0 10px;font-size:13px;font-weight:600;letter-spacing:0;color:#536861}
+.project-picker-trigger:hover{background:rgba(225,237,232,.72);color:#356f5b}
+.picker-arrow{width:7px;height:7px;border-width:0 1.5px 1.5px 0;border-style:solid;border-color:#84958f;transform:rotate(45deg) translate(-1px,-1px);transition:transform .22s var(--ease),border-color .18s var(--ease)}
+.project-picker:has(.project-dropdown.show) .picker-arrow{transform:rotate(225deg) translate(-1px,-1px);border-color:#4f8c78}
+.project-dropdown{transform-origin:top left;box-shadow:var(--float-shadow);border-color:#dde7e3;padding:8px;opacity:0;transform:translateY(-5px) scale(.985);display:block;visibility:hidden;pointer-events:none;transition:opacity .16s var(--ease),transform .2s var(--ease-out),visibility 0s linear .2s}
+.project-dropdown.show{visibility:visible;pointer-events:auto;opacity:1;transform:translateY(0) scale(1);transition-delay:0s}
+.project-option{min-height:36px;padding-left:11px;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.project-option.active{font-weight:650}.project-option.active:before{content:"";width:6px;height:6px;border-radius:50%;background:#5f9a85;flex:0 0 auto}
+.project-option-delete{font-family:Arial,sans-serif;font-size:17px;opacity:.58;transition:opacity .16s var(--ease),background-color .16s var(--ease),color .16s var(--ease)}
+.project-option:hover .project-option-delete{opacity:1}
+.project-create-entry{border-radius:0 0 9px 9px}.project-create-entry:hover{background:#edf4f1}
+.project-create-form{animation:revealForm .2s var(--ease-out)}
+@keyframes revealForm{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* primary and utility buttons */
+.add-btn{display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:300;box-shadow:0 7px 14px rgba(63,125,105,.18)}
+.add-btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(63,125,105,.24);filter:saturate(1.04)}
+.data-btn,.icon-btn{box-shadow:none}.data-btn:hover,.icon-btn:hover{transform:translateY(-1px);box-shadow:var(--soft-shadow)}
+.data-btn span{display:inline-block;transition:transform .18s var(--ease)}.data-btn:hover span{transform:translateY(2px)}
+.chip{transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease)}
+.chip:hover{background:#f6faf8;border-color:#d5e2dc}.chip.active{box-shadow:inset 0 0 0 1px rgba(79,140,120,.05)}
+
+/* navigation */
+.nav button{transition:background-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
+.nav button:hover{transform:none;background:#edf4f1}.nav button:active{transform:scale(.99)!important}
+.nav button.active{box-shadow:inset 3px 0 0 #76a995,inset 0 0 0 1px rgba(116,166,145,.08)}
+.count{transition:background-color .18s var(--ease),color .18s var(--ease)}
+
+/* workload */
+.workload.workload-inline{transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.workload.workload-inline:hover{background:rgba(255,255,255,.78);border-color:#dce7e2}
+.progress-bar{transition:width .45s var(--ease-out)}
+
+/* task cards */
+.task{transform:none;transition:background-color .2s var(--ease),border-color .2s var(--ease),box-shadow .22s var(--ease),opacity .2s var(--ease)}
+.task:hover{transform:none;background:rgba(255,255,255,.97);border-color:#dce7e2;box-shadow:0 10px 28px rgba(54,78,70,.085)}
+.task:active{transform:none}.task:before{transition:height .2s var(--ease),top .2s var(--ease),opacity .2s var(--ease)}
+.task:hover:before{top:12%;height:76%;opacity:.92}
+.task-body{min-width:0;cursor:pointer}.task-title{transition:color .18s var(--ease)}.task:hover .task-title{color:#1f312b}
+.check{transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease)}
+.check:hover{transform:scale(1.06);box-shadow:0 0 0 4px color-mix(in srgb,var(--cat) 10%,transparent)}
+.check:active{transform:scale(.94)!important}.task.done .check:after{left:3px;top:-3px}
+.badge,.project-tag{border:1px solid transparent;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
+.task:hover .badge{border-color:color-mix(in srgb,var(--cat) 14%,transparent)}
+.more-btn{position:relative;font-size:0;width:30px;height:30px}.more-btn:before{content:"";position:absolute;left:8px;top:13px;width:3px;height:3px;border-radius:50%;background:#8f9d98;box-shadow:6px 0 #8f9d98,12px 0 #8f9d98}.more-btn:hover{background:#edf2f0}.more-btn:hover:before{background:#50635c;box-shadow:6px 0 #50635c,12px 0 #50635c}
+.star-btn{font-family:"Segoe UI Symbol",sans-serif;font-size:21px;transition:color .18s var(--ease),background-color .18s var(--ease),transform .18s var(--ease)}
+.star-btn:hover{transform:scale(1.06)}.star-btn:active{transform:scale(.94)!important}
+
+/* completed area */
+.completed-toggle{border-radius:11px;transition:background-color .18s var(--ease),color .18s var(--ease)}
+.completed-toggle:hover{background:rgba(238,244,241,.72);color:#40564e}
+#arrow{display:inline-block;width:14px;text-align:center;transition:transform .2s var(--ease)}
+.completed-list:not(.hidden){animation:listReveal .24s var(--ease-out)}
+@keyframes listReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* drawer */
+.drawer-backdrop{backdrop-filter:blur(2px);transition:opacity .22s var(--ease)}
+.drawer{box-shadow:0 24px 72px rgba(34,56,49,.2);transform:translateX(calc(100% + 42px));transition:transform .32s var(--ease-out);scrollbar-width:thin}
+.drawer.show{transform:translateX(0)}
+.drawer input,.drawer select,.drawer textarea{transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.drawer input:hover,.drawer select:hover,.drawer textarea:hover{background:#fff}.drawer input:focus,.drawer select:focus,.drawer textarea:focus{background:#fff;border-color:#9abdad;box-shadow:var(--focus)}
+.drawer-actions{position:sticky;bottom:-25px;background:linear-gradient(transparent,rgba(255,255,255,.98) 24%);padding-top:18px;padding-bottom:2px}
+.primary:hover{background:#437f6c;box-shadow:0 8px 18px rgba(63,125,105,.18)}.danger:hover{background:#f7dfdf;color:#965151}
+
+/* modal and toast */
+.modal{transition:opacity .2s var(--ease);backdrop-filter:blur(4px)}
+.modal-card{transform:translateY(10px) scale(.985);transition:transform .24s var(--ease-out),opacity .2s var(--ease);opacity:.7}.modal.show .modal-card{transform:none;opacity:1}
+.option-card{transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease)}
+.option-card:hover{transform:translateY(-1px);box-shadow:var(--soft-shadow)}
+.toast{box-shadow:0 12px 34px rgba(30,50,43,.22);transition:opacity .22s var(--ease),transform .25s var(--ease-out)}
+
+/* scrollbars */
+.content::-webkit-scrollbar,.drawer::-webkit-scrollbar,.project-dropdown-list::-webkit-scrollbar{width:7px}
+.content::-webkit-scrollbar-thumb,.drawer::-webkit-scrollbar-thumb,.project-dropdown-list::-webkit-scrollbar-thumb{background:#d6e0dc;border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+
+@media(max-width:800px){
+  .task:hover{box-shadow:0 6px 18px rgba(54,78,70,.06)}
+  .project-dropdown{transform-origin:top left}
+  .data-btn{padding:0 10px}.topbar{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+.close-icon{position:relative;font-size:0}.close-icon:before,.close-icon:after{content:"";position:absolute;left:13px;top:20px;width:16px;height:1.5px;border-radius:2px;background:#71817b}.close-icon:before{transform:rotate(45deg)}.close-icon:after{transform:rotate(-45deg)}.close-icon:hover:before,.close-icon:hover:after{background:#40534c}
+#arrow{position:relative;height:14px}#arrow:before{content:"";position:absolute;left:2px;top:3px;width:7px;height:7px;border-right:1.5px solid #899792;border-bottom:1.5px solid #899792;transform:rotate(-45deg);transition:transform .2s var(--ease)}#arrow.open:before{transform:rotate(45deg) translate(-1px,-1px)}
+/* v1.13 move overdue tasks to today */
+.task{grid-template-columns:32px minmax(0,1fr) auto auto auto 36px 36px}
+.postpone-btn{border:1px solid #d8e5df;background:#edf5f1;color:#477c6a;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:650;white-space:nowrap;cursor:pointer}
+.postpone-btn:hover{background:#dfeee8;border-color:#bfd7cd;color:#326d59;box-shadow:0 5px 12px rgba(63,125,105,.10)}
+@media(max-width:800px){.task{grid-template-columns:34px minmax(0,1fr) auto 36px}.postpone-btn{grid-column:3;padding:5px 7px}.star-btn{grid-column:4}}
+
+/* v1.15 paused task group */
+.paused-section{margin-top:18px;padding-top:8px;border-top:1px solid var(--line)}.paused-section .section-head{color:#766f63}
+.task.paused{opacity:.72;background:rgba(247,245,240,.86)}.task.paused:before{background:var(--paused)!important}.task.paused .task-title{color:#716b60}.task.paused .check{border-color:#b5aea1}.task.paused .date{color:#9b9488}.paused-badge{background:#f2eee6!important;color:#837866!important;border-color:#e5ded2!important}
+#pause-task{min-width:82px}.secondary:hover{background:#e2e9e6;color:#3f514a}
+/* v1.19 recurring rules no longer backfill missed dates */
+/* v1.20 stabilize task action click handling after rerender */
+/* v1.21 ensure task controls remain clickable in narrow layouts and embedded viewers */
+/* v1.22 prevent storage/backup errors from blocking task completion and postponement */
+.task .check,.task .postpone-btn,.task .more-btn,.task .star-btn{position:relative;z-index:5;pointer-events:auto;touch-action:manipulation}.task-body{position:relative;z-index:1}.task:before{pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">✓</div><div><h1>听风</h1><p>且听风吟，静待花开</p></div></div>
+    <div class="nav-title">我的清单</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-filter="all"><span class="nav-icon">⌂</span><span>全部任务</span><b class="count" id="count-all">0</b></button>
+      <button data-filter="today"><span class="nav-icon">☀</span><span>今天</span><b class="count" id="count-today">0</b></button>
+      <button data-filter="work"><span class="nav-icon">▣</span><span>工作</span><b class="count" id="count-work">0</b></button>
+      <button data-filter="meeting"><span class="nav-icon">◷</span><span>会议</span><b class="count" id="count-meeting">0</b></button>
+      <button data-filter="repeat"><span class="nav-icon">↻</span><span>重复任务管理</span><b class="count" id="count-repeat">0</b></button>
+    </nav>
+    <div class="legend"><div class="nav-title" style="padding:0">颜色分类</div><div class="legend-row"><i class="dot" style="background:var(--work)"></i>工作</div><div class="legend-row"><i class="dot" style="background:var(--meeting)"></i>会议</div><div class="legend-row"><i class="dot" style="background:var(--repeat)"></i>重复工作</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="title-wrap"><h2 id="page-title">全部任务</h2><p id="gentle-line">慢一点也没关系，重要的是正在前进。</p></div><div style="flex:1"></div><button class="data-btn" id="export-btn" title="导出 JSON，交给 AI 修改">导出 JSON <span>↓</span></button><button class="data-btn" id="import-btn" title="导入 AI 修改后的 JSON">导入 JSON <span>↑</span></button><button class="data-btn" id="calendar-btn">工作日历</button><button class="data-btn" id="backup-btn" title="保存到默认存储文件夹">保存 <span>●</span></button><input type="file" id="file-input" accept=".json" hidden></header>
+    <div class="content">
+      <section class="quick-add"><div class="quick-task-main"><div class="project-picker" id="project-picker"><button class="project-picker-trigger" id="project-picker-trigger" type="button"><span id="quick-project-label">选择项目</span><span class="picker-arrow" aria-hidden="true"></span></button><div class="project-dropdown" id="project-dropdown"><select id="quick-project" hidden><option value="">无所属项目</option></select><div class="project-dropdown-list" id="project-dropdown-list"></div><button class="project-create-entry" id="project-create-entry" type="button">＋ 新增项目</button><div class="project-create-form" id="project-create-form"><input id="inline-project-name" placeholder="输入项目名称"><button id="inline-project-save" type="button">添加</button></div></div></div><input class="field quick-title-field" id="quick-title" placeholder="写下一件要做的事，按 Enter 添加" /></div><select class="field" id="quick-cat"><option value="work">工作</option><option value="meeting">会议</option></select><input class="field" id="quick-date" type="date" /><button class="add-btn" id="add-btn">＋</button></section>
+      <div class="toolbar"><button class="chip active" data-view="group">按日期分组</button><button class="chip" data-view="list">连续列表</button><span class="spacer"></span><section class="workload workload-inline" aria-label="今日工作量"><div class="workload-title">今日工作量<span id="workload-summary">0 项任务</span></div><div class="progress-wrap"><div class="progress-track"><div class="progress-bar" id="workload-bar"></div></div></div><div class="workload-stats"><div class="workload-stat"><b id="workload-total">0</b>总任务</div><div class="workload-stat"><b id="workload-open">0</b>待完成</div><div class="workload-stat"><b id="workload-done">0</b>已完成</div></div></section></div>
+      <div id="rule-layout" style="display:flex;gap:16px;align-items:flex-start"><section id="rules-panel" style="display:none;width:330px;flex-shrink:0;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:16px"><div style="display:flex;align-items:center;justify-content:space-between"><b>重复规则</b><button class="primary" id="new-rule" style="flex:none">新增规则</button></div><p style="font-size:12px;color:var(--muted)">规则生成任务，完成任务不停止规则。</p><div id="rules-list"></div><button class="secondary" id="check-rules" style="width:100%;margin-top:12px">立即检查生成</button></section><div id="task-area" style="flex:1;min-width:0"></div></div>
+      <div class="completed-toggle" id="completed-toggle"><span id="arrow" aria-hidden="true"></span> 已完成 <span id="done-count" style="color:#9aa7a2;font-weight:500">0</span></div>
+      <div class="completed-list hidden" id="completed-list"></div>
+    </div>
+  </main>
+</div>
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h3>任务详情</h3><button class="icon-btn close-icon" id="close-drawer" aria-label="关闭"></button></div><label>任务名称</label><input id="edit-title"><label>分类</label><select id="edit-cat"><option value="work">工作</option><option value="meeting">会议</option></select><label>所属项目</label><select id="edit-project"><option value="">无所属项目</option></select><label id="date-label">预计日期</label><input id="edit-date" type="date"><div id="repeat-help" style="display:none;margin-top:8px;color:#84918c;font-size:12px;line-height:1.6">按工作日历生成：日报跳过休息日，调休补班日正常生成；周报在周一至周日范围内最后一个工作日生成，整周休息则跳过。打开页面或页面跨日时检查生成，不在关闭页面后运行。</div><div id="meeting-time-wrap"><label>会议时间（可选）</label><input id="edit-time" type="time"></div><div id="repeat-wrap"><label>重复周期</label><select id="edit-repeat"><option value="none">不重复</option><option value="daily">每天</option><option value="weekday">每个工作日（含调休补班）</option><option value="weekly_last_workday">每周最后一个工作日（周报）</option><option value="weekly">每周固定星期</option><option value="monthly">每月（按首次日期的日期）</option><option value="monthly_first_friday">每月第一周周五（周一开始）</option></select></div><label>备注（可选）</label><textarea id="edit-note" placeholder="写下会议准备、下一步行动或需要记住的事"></textarea><div class="drawer-actions"><button class="danger" id="delete-task">删除</button><button class="secondary" id="pause-task">搁置</button><button class="primary" id="save-task">保存</button></div></aside>
+<div class="modal" id="calendar-modal"><div class="modal-card"><h3>工作日历</h3><p>已内置2026年中国放假与调休安排。其他年份默认周一至周五，请补充对应日历；公司排班以手动设置为准。每行填写“日期 工作”或“日期 休息”，手动设置优先。</p><textarea id="calendar-input" style="width:100%;height:180px;border:1px solid var(--line);border-radius:12px;padding:12px" placeholder="2026-10-24 工作&#10;2026-10-26 休息"></textarea><div class="drawer-actions"><button class="secondary" id="calendar-close">取消</button><button class="primary" id="calendar-save">保存日历</button></div></div></div><div class="modal" id="rule-modal"><div class="modal-card"><h3>重复规则</h3><label>任务名称</label><input class="field" id="rule-title" style="width:100%;margin:8px 0"><label>所属项目</label><select class="field" id="rule-project" style="width:100%;margin:8px 0"></select><label>周期</label><select class="field" id="rule-cycle" style="width:100%;margin:8px 0"><option value="weekday">每个工作日（含调休）</option><option value="weekly_last_workday">每周最后一个工作日</option><option value="daily">每天（含休息日）</option><option value="weekly">每周固定星期</option><option value="monthly">每月固定日期</option><option value="monthly_first_friday">每月第一周周五</option></select><label>开始日期（固定星期/日期的基准）</label><input class="field" id="rule-start" type="date" style="width:100%;margin:8px 0"><p style="font-size:12px;color:var(--muted)">新规则从今天开始生效，只生成当天应生成的任务；不会追溯补生成历史任务。暂停期间不生成，恢复后从恢复日继续。</p><div class="drawer-actions"><button class="secondary" id="rule-cancel">取消</button><button class="primary" id="rule-save">保存规则并检查生成</button></div></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="project-modal"><div class="modal-card"><h3>项目管理</h3><p>新增项目后，可在任务中选择所属项目。删除项目不会删除任务，相关任务将变为“无所属项目”。</p><div class="project-add-row"><input id="new-project-name" placeholder="输入项目名称"><button id="add-project-btn">新增</button></div><div class="project-list" id="project-list"></div><button class="modal-close" id="project-modal-close">关闭</button></div></div>
+<div class="modal" id="import-modal"><div class="modal-card"><h3>导入计划</h3><p>请选择更新方式。系统会校验任务名称、分类、状态和日期，无法识别的数据不会写入。</p><div class="import-options"><button class="option-card" data-mode="replace"><b>替换当前计划</b>以导入文件为准，完整覆盖现有数据</button><button class="option-card" data-mode="merge"><b>合并到当前计划</b>按任务 ID 更新，并添加新的任务</button></div><button class="modal-close" id="modal-close">取消</button></div></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const colors={work:'var(--work)',meeting:'var(--meeting)',repeat:'var(--repeat)'};
+const catNames={work:'工作',meeting:'会议',repeat:'重复工作'};
+const titles={all:'全部任务',today:'今天',work:'工作',meeting:'会议',repeat:'重复工作'};
+const lines=["世上只有一种真正的英雄主义，就是认清生活后依然热爱生活——《约翰·克利斯朵夫》","一个人可以被毁灭，却不能被打败——《老人与海》","明天又是新的一天——《飘》","我们继续奋力向前，逆水行舟——《了不起的盖茨比》","在隆冬，我终于知道，我身上有一个不可战胜的夏天——《夏天》","希望是本无所谓有，无所谓无的——《故乡》","无穷的远方，无数的人们，都和我有关——《这也是生活》","其实地上本没有路，走的人多了，也便成了路——《故乡》","生活是种律动，须有光有影，有左有右，有晴有雨——《小病》","人生须知道负责任的苦处，才能知道尽责任的乐趣——《最苦与最乐》","我愿意深深地扎入生活，吸取生活的精髓——《瓦尔登湖》","不管前方的路有多苦，只要走的方向正确，就比站在原地更接近幸福——《千与千寻》","世界上有些美好的事，值得为它坚持——《双塔奇兵》","真正重要的东西，用眼睛是看不见的——《小王子》","所有的大人都曾经是小孩，虽然只有少数人记得——《小王子》","人不是为失败而生的——《老人与海》","生活从来不是公平的，得到多少，便要靠那个多少做到最好——《老人与海》","即使没有月亮，心中也要留一片皎洁——《边城》","凡事都有偶然的凑巧，结果却又如宿命的必然——《边城》","日子平平地过了一个月，一切人心上的病痛似乎也在那份长日下医治好了——《边城》","黑夜无论怎样悠长，白昼总会到来——《麦克白》","生存还是毁灭，这是一个值得考虑的问题——《哈姆雷特》","简洁是智慧的灵魂——《哈姆雷特》","善良的心就是太阳——《笑面人》","脚步不能到达的地方，眼光可以到达——《悲惨世界》","释放无限光明的是人心，制造无边黑暗的也是人心——《悲惨世界》","人生下来不是为了拖着锁链，而是为了展开双翼——《九三年》","幸福的家庭都是相似的，不幸的家庭各有各的不幸——《安娜·卡列尼娜》","人并不是因为美丽才可爱，而是因为可爱才美丽——《安娜·卡列尼娜》","要生活得漂亮，需要付出极大忍耐——《变形记》","一本书必须是劈开我们心中冰封大海的斧头——《致奥斯卡·波拉克》","当你凝视深渊时，深渊也在凝视你——《善恶的彼岸》","每一个不曾起舞的日子，都是对生命的辜负——《查拉图斯特拉如是说》","未经审视的人生不值得过——《苏格拉底的申辩》","认识自己的无知，就是最大的智慧——《苏格拉底的申辩》","人只要有一种信念，有所追求，什么艰苦都能忍受——《钢铁是怎样炼成的》","人的一生应当这样度过，当回忆往事时不因虚度年华而悔恨——《钢铁是怎样炼成的》","冬天来了，春天还会远吗——《西风颂》","假如生活欺骗了你，不要悲伤，不要心急——《假如生活欺骗了你》","一切都是瞬息，一切都将会过去——《假如生活欺骗了你》","我荒废了时间，时间便把我荒废了——《理查二世》","有些事不是看到了希望才去坚持，而是坚持了才会看到希望——《许三观卖血记》","没有什么比时间更具有说服力了——《活着》","人是为了活着本身而活着的——《活着》","生活不能等待别人来安排，要自己去争取和奋斗——《平凡的世界》","即使最平凡的人，也得要为他那个世界的存在而战斗——《平凡的世界》","只有劳动才可能使人在生活中强大——《平凡的世界》","人可以平凡，但不能平庸——《平凡的世界》","勇气是压力之下的优雅——《午后之死》","人生实如钟摆，在痛苦与倦怠之间摆动——《作为意志和表象的世界》","生命可以归结为一种简单的选择：要么忙于生存，要么赶着去死。——《肖申克的救赎》","懦怯囚禁人的灵魂，希望可以感受自由。强者自救，圣者渡人。——《肖申克的救赎》","希望是件美丽的东西，也许是最好的东西。美好的东西是永远不会死的。——《肖申克的救赎》","每个人都是自己的上帝。如果你自己都放弃自己了，还有谁会救你？——《肖申克的救赎》","我们一路奋战，不是为了能改变世界，而是为了不让世界改变我们。——《熔炉》","现实如水母，看似美好无害实质总是致命伤人。——《熔炉》","我们来到世界上，都是孤独的旅行，即使身边有人相伴，最终也会各奔东西!——《熔炉》","世界上最美丽最珍贵的，反而是听不见且看不清的，只有用心才能感受得到。——《熔炉》","人可以不断犯错，但绝不能犯要命的错。——《教父》","不要憎恨你的敌人，那会影响你的判断力。——《教父》","人并非生来就伟大，而是越活越伟大。——《教父》","人是为了活着本身而活着，而不是为了活着之外的任何事物而活着。——《活着》","以笑的方式哭，在死亡的伴随下活着。——《活着》","没有什么比时间更具有说服力了，因为时间无需通知我们就可以改变一切。——《活着》","你的命是爹娘给的，你不要命了也得先去问问他们。——《活着》","世界上只有一种病，穷病，这种病你没法治，你也治不过来。——《我不是药神》","人间最高贵的是善良，是对生命的致敬。——《我不是药神》","把手握紧，里面什么也没有；把手放开，你得到的是一切。——《指环王》","我宁愿和你共度凡人短暂的一生，也不愿一个人看尽这世界的沧海桑田。——《指环王》","幸福的家庭都是相似的，不幸的家庭各有各的不幸。——《指环王》","或许有一天，人类变得萎缩懦弱，舍弃朋友，断绝友谊，但今天决不会这样。——《指环王》","人生不能像做菜，把所有的材料都准备好了才下锅。——《饮食男女》","什么叫做“可惜”啊，要心中有个“惜”字儿，才知道可惜。——《饮食男女》","其实一家人，住在一个屋檐下，照样可以各过各的日子，可是从心里产生的那种顾忌，才是一个家之所以为家的意义。——《饮食男女》","世界上本没有路，有了腿便有了路。——《让子弹飞》","如果你活着，早晚都会死；如果你死了，你就永远活着。——《让子弹飞》","暴力永远不能取胜，保持尊严，才会赢得真正的胜利。——《绿皮书》","不管你做什么，都要做到极致，工作就工作，笑就笑，吃饭的时候要像是最后一餐那样去享受。——《绿皮书》","这世界上有各种各样的人，恰巧我们成为了朋友，这不是缘分，仅仅只是我们本就应该是朋友。——《绿皮书》","成为天才是不够的，改变人们的想法更需要勇气。——《绿皮书》","身体可以被禁锢，但自由的信念会永远传递。——《飞越疯人院》","你们一直抱怨这个地方，但是你们却没有勇气走出这里。——《飞越疯人院》","世上最美好的是人心，最可怕的也是人心。——《西西里的美丽传说》","人们根本不爱美丽，美丽是不被原谅的，美丽是用来被蹂躏的。——《西西里的美丽传说》","总有些人，悄悄地来，默默地等，如灯照亮了我们的行程，温暖了我们的人生。——《西西里的美丽传说》","所有的遇见，并非偶然，所有的考验，都有它的意义。——《西西里的美丽传说》","有些风景，一旦入眼入心，即便刹那，也是永恒。——《西西里的美丽传说》","出来混，迟早是要还的。——《无间道》","往往都是事情改变人，人却改变不了事情。——《无间道》","谁都了解生存往往比命运还残酷，只是没人愿意认输。——《无间道》","过去就让它过去，明天还要开始啊。——《无间道》","七宗罪：傲慢、妒忌、暴怒、懒惰、贪婪、贪食、色欲。——《七宗罪》","逃离地狱之路，长而艰难，离开之后，迎来光明。——《七宗罪》","冷漠也是一种解决之道。沉溺于毒品要比面对人生艰辛容易，偷窃比赚钱容易，打小孩比养小孩容易，爱很费心成本昂贵。——《七宗罪》","要想别人听你说话，拍拍他的肩膀是不够的，必须给予他震撼。——《七宗罪》","你爬了十层楼，可能才达到别人的地下室。——《寄生虫》","过得好的人，更容易成为好人。——《寄生虫》","最好的计划就是没有计划。因为一旦定了计划，人生就绝对不会按照计划来。所以做人就得没有计划，没有计划也就不会出差错。——《寄生虫》","在当今的年代，做一个人极其不易，做一个有血有肉的人，而不是东拼西凑地糅合起一些人格特质。——《消失的爱人》","婚姻就是互相妥协、努力经营，然后更加努力地经营、沟通和妥协，随后再来一轮经营。凡入此门者，请万勿心存侥幸。——《消失的爱人》","爱情是这世上难以言尽的无常，它有着诸般化身：爱情交织着谎言，交织着怨恨，甚至交织着谋杀；盛放的爱逃不开恨，它是一朵娇艳欲滴的玫瑰，散发出一抹幽幽的血腥。——《消失的爱人》","如果你打算要办一件事，而你又想知道此事是否妥当，那就想象一下那件事堂而皇之地印在报纸上，全世界的人都看得到。——《消失的爱人》","小时候，谁都觉得自己的未来闪闪发光，不是吗？但是一旦长大，没有一件事会遂自己心愿。——《被嫌弃的松子的一生》","要么伤心地长吁短叹，要么沉醉于悲伤中，要么草草的了结了一生，要么笑着搪塞过去，将错就错。——《被嫌弃的松子的一生》","人的心灵是脆弱的，难以做到为自己恨的人祈祷。原谅不可原谅的人，并为之祈祷，这就是上帝的爱。——《被嫌弃的松子的一生》","想要在这个世界上留下自己活过的证据，因为好不容易生而为人。——《被嫌弃的松子的一生》","不管何时何地，做你想做的事永远都不嫌晚 。——《美国往事》","孤独并不可怕，可怕的是恐惧孤独。——《美国往事》","你要一直不停地往前走，不然你不会知道生活还会给你什么。——《美国往事》","这里必须说说恐惧，它是生活惟一真正的对手，因为只有恐惧才能打败生活。——《少年派的奇幻漂流》","人生就是不断的放下，但最遗憾的是，我们来不及好好告别！——《少年派的奇幻漂流》","如果我们在人生中体验的每一次转变都让我们在生活中走得更远，那么，我们就真正的体验到了生活想让我们体验的东西。——《少年派的奇幻漂流》","沾沾自喜者只管自喜就是，但就别人说三道四则属多管闲事。——《罗生门》","较之希望得到什么，我们更多是同\"能够\"得到什么达成妥协。——《罗生门》","撒谎是人之本性，在大多数时间里我们甚至都不能对自己诚实。那是因为人们太脆弱了所以才撒谎，甚至是对自己撒谎。——《罗生门》","我所认为最深沉的爱，就是我把自己活成了你的样子。——《这个杀手不太冷》","事情总是这样的，只有当你真正感受到对死亡的恐惧，你才会学到要珍惜生命。——《这个杀手不太冷》","有些爱，也许从未说出口，才愈加显得珍贵。——《这个杀手不太冷》","隐藏真相很痛苦，就算怀着秘密抓住了幸福，想必也不会有真正的幸福感受。肯定会终生抱着自负的念头，没有片刻得到安宁。——《嫌疑人x的献身》","日子就像喝茶一样，只会苦一阵子，不会苦一辈子。——《嫌疑人x的献身》","自以为是永远都是大敌，因为本可看到的东西也会视而不见。——《嫌疑人x的献身》","人前一杯酒，各自饮完。人后一片海，独自上岸。——《摆渡人》","十年太长，什么都有可能改变；一辈子太短，一件事都有可能做不完：回忆永远站在背后，你无法抛弃，只能拥抱。——《摆渡人》","我有一杯酒，敬给这一场大梦，相见时不远万里，分别时各奔东西。——《摆渡人》","人生就像一盒巧克力，你永远不知道会尝到哪种滋味。——《阿甘正传》","“你以后想成为什么样的人？”“什么意思，难道我以后就不能成为我自己了吗？”——《阿甘正传》","我不觉得人的心智成熟是越来越宽容涵盖，什么都可以接受。相反，我觉得那应该是一个逐渐剔除的过程，知道自己最重要的是什么，知道不重要的东西是什么。而后，做一个简单的人。——《阿甘正传》","一个人真正需要的财富就那么一点点，其余的都是用来炫耀的。——《阿甘正传》","当你最认为困难的时候，其实就是你最接近成功的时候。——《当幸福来敲门》","如果你有梦想的话，就要去捍卫它！那些一事无成的人，才会告诉你你也成不了大器。——《当幸福来敲门》","不疯魔，不成活！——《霸王别姬》","人，得自个儿成全自个儿。要想人前显贵，必得人后受罪！——《霸王别姬》","说好一辈子就是一辈子，差一年，差一个月，差一个时辰，差一秒都不是一辈子。——《霸王别姬》","大家都一样，天天的合，天天的分，到了曲终人散，只偶尔的，相互记起。其它辰光，因为事忙，谁也不把谁放在心上。——《霸王别姬》","当你一无所有，你没有什么可以失去。——《泰坦尼克号》","一个人一生可能会爱上很多人，等你真正获得属于你的幸福之后，你就会明白，以前的伤痛其实是一种财富，它让你更好地把握和珍惜你爱的人。——《泰坦尼克号》","我觉得生命是一份礼物，我不想浪费它，你不会知道下一手牌会是什么，要学会接受生活。——《泰坦尼克号》","做出决定并不困难，困难的是接受决定。——《泰坦尼克号》","最孤独的人最亲切，最难过的人笑的最灿烂，因为他们不愿让身边的人承受一样的痛苦。——《素媛》","没有过不去的事，只有过去的故事。——《素媛》","太理所当然的幸福让我们麻木，进而使我们错误地认为它已经消失了，但其实幸福一直都在。——《素媛》","一件善举，并不能补偿一个人作恶一世犯下的罪行。——《加勒比海盗》","生命的意义远不止是生存，真正的技巧在于学会永远靠自己生活。——《加勒比海盗》","赌注才是生活，意外才是人生，冒险才是真理。——《加勒比海盗》","骄傲多半不外乎我们对我们自己的估价，虚荣却牵涉到我们希望别人对我们的看法。——《傲慢与偏见》","连年怨阔别，一朝喜相逢。——《傲慢与偏见》","偏见让我无法去爱别人,傲慢让别人无法来爱我。——《傲慢与偏见》","人生就像是一块拼图，认识一个人越久越深，这幅图就越完整。但它始终无法看到全部，因为每一个人都是一个谜，没必要一定看透，却总也看不完。——《城南旧事》","走人生的路程就像爬山一样，看起来走了许多冤枉的路，崎岖的路，但最终会到达山顶。——《城南旧事》","老师教给我，要学骆驼，沉得住气的动物。看它从不着急，慢慢地走，慢慢地嚼，总会走到的，总会吃饱的。——《城南旧事》"];
+const BACKUP_HISTORY_KEY='serene_backup_history_v1';
+function readJSON(raw,fallback){try{return raw?JSON.parse(raw):fallback}catch{return fallback}}
+function readBackupHistory(){let x=readJSON(localStorage.getItem(BACKUP_HISTORY_KEY),[]);return Array.isArray(x)?x:[]}
+const initialPlan={"schema":"serene-plan/v1.22","app":"听风","exportedAt":"2026-04-10T02:00:00.000Z","projects":[{"id":"f5057fee-4c3e-4459-82dd-21250b729601","name":"Quarterly Planning","created":1793000000000},{"id":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","name":"Design System","created":1793086400000},{"id":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","name":"Team Operations","created":1793172800000}],"tasks":[{"id":"1f76663f-8330-4f68-a52f-ec142d752a6a","title":"Draft Q2 objective one-pager","cat":"work","date":"2026-03-03","projectId":"f5057fee-4c3e-4459-82dd-21250b729601","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":true,"created":1793000000000,"completed":1793007200000},{"id":"235f461f-8392-4dd1-8744-f3e043c243ee","title":"Review last quarter retro action items","cat":"work","date":"2026-03-04","projectId":"f5057fee-4c3e-4459-82dd-21250b729601","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793003600000,"completed":1793010800000},{"id":"9a181998-0e19-4f78-824d-025b749fc882","title":"Prototype the new date picker","cat":"work","date":"2026-03-05","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793032400000,"completed":1793039600000},{"id":"58031931-c0b9-494a-b29c-a4bb0deabb15","title":"Weekly status update","cat":"repeat","date":"2026-03-06","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793720000000,"completed":1793725400000,"ruleId":"915bb3b9-1a61-4bbf-b8ad-8549325ed4c6"},{"id":"2833c45b-08cf-4026-b90c-080efda1e09a","title":"1:1 with the platform lead","cat":"meeting","date":"2026-03-08","projectId":"","status":"done","note":"","time":"10:00","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793370800000,"completed":1793374400000},{"id":"22229d3c-ab6b-4eed-b393-64f8085f4bc0","title":"Clean up the shared drive folders","cat":"work","date":"2026-03-10","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793054000000,"completed":1793061200000},{"id":"5747d1df-afee-4375-8b62-aff1f0a3117a","title":"Rotate on-call schedule","cat":"work","date":"2026-03-12","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793050400000,"completed":1793057600000},{"id":"c8395aad-5fac-4dba-b813-4e77a4c9027d","title":"Book the planning offsite","cat":"work","date":"2026-03-13","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":true,"created":1793021600000,"completed":1793028800000},{"id":"56bb3d51-d9b3-42fc-a639-9a079270bcdf","title":"Weekly status update","cat":"repeat","date":"2026-03-13","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793723600000,"completed":1793729000000,"ruleId":"915bb3b9-1a61-4bbf-b8ad-8549325ed4c6"},{"id":"d20b52cf-d8aa-41f6-92b6-c1ba5e97f5f8","title":"Sync with finance on budget split","cat":"work","date":"2026-03-18","projectId":"f5057fee-4c3e-4459-82dd-21250b729601","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793007200000,"completed":1793014400000},{"id":"6c4c2759-b23e-43c6-afcc-435eda14e933","title":"Daily stand-up note","cat":"repeat","date":"2026-03-20","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793727200000,"completed":1793732600000,"ruleId":"eb37c483-4efc-49f5-808d-cdcd7ce4baba"},{"id":"abda62a8-5732-41ef-8c00-31d8dc083c34","title":"Audit component usage across products","cat":"work","date":"2026-03-22","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793025200000,"completed":1793032400000},{"id":"9f9326be-5a7e-4f0d-84d0-9f3d38c20ebb","title":"Write up hiring plan for the half","cat":"work","date":"2026-03-23","projectId":"f5057fee-4c3e-4459-82dd-21250b729601","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793010800000,"completed":1793018000000},{"id":"b9f16842-93d5-44be-aeee-73556f021483","title":"Document colour token naming rules","cat":"work","date":"2026-03-23","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793028800000,"completed":1793036000000},{"id":"e06b6ca7-cc90-4e10-9a66-c6ae7e790030","title":"Draft onboarding runbook","cat":"work","date":"2026-03-23","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793046800000,"completed":1793054000000},{"id":"40797c0d-b39b-44e9-b624-06a0162ef271","title":"Renew the design tool seats","cat":"work","date":"2026-03-23","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793057600000,"completed":1793064800000},{"id":"e8a2c121-2cca-4fae-bea4-4bc0dd02ae8d","title":"Answer the vendor security questionnaire","cat":"work","date":"2026-03-26","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"open","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793061200000,"completed":0},{"id":"8201010f-483a-445e-969f-62a718fbcb36","title":"Cross-team dependency sync","cat":"meeting","date":"2026-03-26","projectId":"","status":"done","note":"","time":"10:00","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793367200000,"completed":1793370800000},{"id":"de42a8db-fc90-45c5-92be-05178a86387f","title":"Sprint planning","cat":"meeting","date":"2026-03-27","projectId":"","status":"done","note":"","time":"10:00","repeat":"none","seriesId":"","lastGenerated":"","important":true,"created":1793363600000,"completed":1793367200000},{"id":"cb3aa849-a667-417b-b334-02293746d484","title":"Daily stand-up note","cat":"repeat","date":"2026-03-27","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793730800000,"completed":1793736200000,"ruleId":"eb37c483-4efc-49f5-808d-cdcd7ce4baba"},{"id":"55081262-bc68-4bdd-b7a6-35ea7bea9505","title":"Retro: release 2.4","cat":"meeting","date":"2026-03-29","projectId":"","status":"open","note":"","time":"10:00","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793378000000,"completed":0},{"id":"d4ff2f9d-1556-4fb4-8388-cbba60c030e1","title":"Daily stand-up note","cat":"repeat","date":"2026-04-03","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793734400000,"completed":1793739800000,"ruleId":"eb37c483-4efc-49f5-808d-cdcd7ce4baba"},{"id":"a557ce75-03c8-496e-be77-367b54dc7651","title":"Collect team capacity numbers","cat":"work","date":"2026-04-05","projectId":"f5057fee-4c3e-4459-82dd-21250b729601","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793014400000,"completed":1793021600000},{"id":"b948c159-68ce-46fb-bc18-8d190180d5e1","title":"Publish the contribution guide","cat":"work","date":"2026-04-08","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":true,"created":1793043200000,"completed":1793050400000},{"id":"1303634b-b73b-449e-9018-c5a391f3f6af","title":"Monthly design review","cat":"repeat","date":"2026-04-10","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793738000000,"completed":1793743400000,"ruleId":"ecedc7d8-4e30-4a5f-a25d-488e1b880cda"},{"id":"97d3c89b-151d-4f66-9361-73ae83cb9775","title":"Weekly design critique","cat":"meeting","date":"2026-04-11","projectId":"","status":"done","note":"","time":"10:00","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793360000000,"completed":1793363600000},{"id":"b192e0d9-3114-4644-8f9e-acd327aae4a6","title":"Prepare roadmap review slides","cat":"work","date":"2026-04-14","projectId":"f5057fee-4c3e-4459-82dd-21250b729601","status":"open","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793018000000,"completed":0},{"id":"c1189866-d29e-4868-847e-21686e509ddc","title":"Write accessibility checklist for forms","cat":"work","date":"2026-04-14","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"done","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793039600000,"completed":1793046800000},{"id":"dc69c097-d76f-4676-980d-5af781dd4c8d","title":"Quarterly all-hands","cat":"meeting","date":"2026-04-14","projectId":"","status":"done","note":"","time":"10:00","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793374400000,"completed":1793378000000},{"id":"cedc842f-657b-4824-8301-7403be88c45d","title":"Migrate icon set to the new grid","cat":"work","date":"2026-04-16","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","status":"open","note":"","time":"","repeat":"none","seriesId":"","lastGenerated":"","important":false,"created":1793036000000,"completed":0}],"calendarOverrides":{},"recurringRules":[{"id":"915bb3b9-1a61-4bbf-b8ad-8549325ed4c6","title":"Weekly status update","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","repeat":"weekly_last_workday","startDate":"2026-03-06","lastGenerated":"2026-04-10","enabled":true,"note":"Auto: last workday of every week","important":true},{"id":"eb37c483-4efc-49f5-808d-cdcd7ce4baba","title":"Daily stand-up note","projectId":"b7b3ff7b-623d-48df-8cd5-8cc6f137bdc5","repeat":"weekday","startDate":"2026-03-02","lastGenerated":"2026-04-10","enabled":true,"note":"Auto: every workday (incl. adjusted workdays)","important":false},{"id":"ecedc7d8-4e30-4a5f-a25d-488e1b880cda","title":"Monthly design review","projectId":"f41fcb28-e1ec-4229-9aa5-148c01a8c3f5","repeat":"monthly_first_friday","startDate":"2026-03-06","lastGenerated":"2026-04-03","enabled":true,"note":"Auto: first Friday of every month","important":false}]};
+const storedTasks=readJSON(localStorage.getItem('serene_tasks'),initialPlan.tasks),storedProjects=readJSON(localStorage.getItem('serene_projects'),initialPlan.projects),bootHistory=readBackupHistory(),latestBackup=bootHistory[0]||null;
+let restoredFromHistory=false;
+let tasks=Array.isArray(storedTasks)?storedTasks:(latestBackup&&Array.isArray(latestBackup.tasks)?(restoredFromHistory=true,latestBackup.tasks):[
+ {id:crypto.randomUUID(),title:'整理今天的工作重点',cat:'work',date:today(),status:'open',note:'',time:'',repeat:'none',important:false,created:Date.now()},
+ {id:crypto.randomUUID(),title:'确认本周需要召开的会议',cat:'meeting',date:today(),status:'open',note:'',time:'15:00',repeat:'none',important:false,created:Date.now()},
+ {id:crypto.randomUUID(),title:'填写工作日报',cat:'repeat',date:today(),status:'open',note:'',time:'',repeat:'weekday',important:false,created:Date.now()}
+]);
+let projects=Array.isArray(storedProjects)?storedProjects:(latestBackup&&Array.isArray(latestBackup.projects)?latestBackup.projects:[]);
+if(!Array.isArray(projects))projects=[];
+let filter='all',view='group',selected=null,doneOpen=false;
+function setOpeningLine(){let last=localStorage.getItem('serene_last_line'),pool=lines.filter(x=>x!==last),line=pool[Math.floor(Math.random()*pool.length)]||lines[0];$('#gentle-line').textContent=line;localStorage.setItem('serene_last_line',line)}
+function localYMD(d=new Date()){let y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function today(){return localYMD()}
+function snapshotCurrent(reason='自动快照'){
+  let oldTasks=readJSON(localStorage.getItem('serene_tasks'),initialPlan.tasks),oldProjects=readJSON(localStorage.getItem('serene_projects'),initialPlan.projects);
+  if(!Array.isArray(oldTasks))return;
+  let history=readBackupHistory(),signature=JSON.stringify(oldTasks)+'|'+JSON.stringify(oldProjects||[]);
+  if(history[0]&&history[0].signature===signature)return;
+  history.unshift({id:crypto.randomUUID(),savedAt:new Date().toISOString(),reason,signature,tasks:oldTasks,projects:Array.isArray(oldProjects)?oldProjects:[]});
+  localStorage.setItem(BACKUP_HISTORY_KEY,JSON.stringify(history.slice(0,30)));
+}
+let backupWriteTimer=null;
+function safeSetItem(key,value){
+  try{localStorage.setItem(key,value);return true}catch(err){
+    // Storage quota can fill up because automatic history snapshots are large.
+    if(key!==BACKUP_HISTORY_KEY){
+      try{localStorage.removeItem(BACKUP_HISTORY_KEY);localStorage.setItem(key,value);return true}catch(_){ }
+    }
+    console.warn('听风：本地保存失败',key,err);return false;
+  }
+}
+function save(reason='数据变更'){
+  // A backup failure must never block the actual task action or the following render.
+  try{snapshotCurrent(reason)}catch(err){console.warn('听风：自动快照已跳过',err);try{localStorage.removeItem(BACKUP_HISTORY_KEY)}catch(_){}}
+  safeSetItem('serene_rules',JSON.stringify(recurringRules));
+  safeSetItem('serene_tasks',JSON.stringify(tasks));
+  safeSetItem('serene_projects',JSON.stringify(projects));
+  updateCounts();
+  clearTimeout(backupWriteTimer);backupWriteTimer=setTimeout(()=>{try{writeFolderBackup(false)}catch(err){console.warn('听风：文件夹备份已跳过',err)}},800);
+}
+function backupPayload(){return {schema:'serene-plan/v1.22',app:'听风',exportedAt:new Date().toISOString(),projects,tasks,calendarOverrides,recurringRules}}
+// Reuse the folder across browser sessions. Green means the last write really succeeded.
+let sessionBackupHandle=null,backupSaveReady=false;
+function openBackupDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('serene_backup_config',1);r.onupgradeneeded=()=>r.result.createObjectStore('config');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function setBackupHandle(handle){let db=await openBackupDB();return new Promise((resolve,reject)=>{let tx=db.transaction('config','readwrite');tx.objectStore('config').put(handle,'folder');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function getBackupHandle(){let db=await openBackupDB();return new Promise((resolve,reject)=>{let r=db.transaction('config').objectStore('config').get('folder');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
+async function clearBackupHandle(){let db=await openBackupDB();return new Promise((resolve,reject)=>{let tx=db.transaction('config','readwrite');tx.objectStore('config').delete('folder');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+const DEFAULT_BACKUP_PATH='(not set - choose a local folder)';
+function backupFileName(){return '听风plan存储.json'}
+async function writeFolderBackup(showMessage=true){
+  try{
+    if(!sessionBackupHandle)sessionBackupHandle=await getBackupHandle();
+    let handle=sessionBackupHandle;
+    if(!handle){backupSaveReady=false;updateBackupButton(false);if(showMessage)await configureBackup();return false;}
+    let permission=await handle.queryPermission({mode:'readwrite'});
+    if(permission!=='granted'&&showMessage)permission=await handle.requestPermission({mode:'readwrite'});
+    if(permission!=='granted'){backupSaveReady=false;updateBackupButton(false);if(showMessage)toast('请允许文件夹读写权限');return false}
+    let file=await handle.getFileHandle(backupFileName(),{create:true}),w=await file.createWritable();await w.write(JSON.stringify(backupPayload(),null,2));await w.close();
+    localStorage.setItem('serene_last_external_backup',new Date().toISOString());backupSaveReady=true;updateBackupButton(true);if(showMessage)toast('已保存到听风plan存储.json');return true;
+  }catch(e){console.warn('自动备份失败',e);backupSaveReady=false;updateBackupButton(false);if(showMessage)toast('保存失败，请再次点击“保存”选择文件夹');return false}
+}
+function updateBackupButton(enabled){let b=$('#backup-btn');if(!b)return;b.innerHTML=enabled?'保存 <span style="color:#4f8c78">●</span>':'保存 <span style="color:#bd7373">●</span>';b.title=enabled?'保存到：'+DEFAULT_BACKUP_PATH:'点击授权或选择存储文件夹：'+DEFAULT_BACKUP_PATH}
+async function configureBackup(){
+  if(!window.showDirectoryPicker){toast('当前浏览器不支持直接保存，请使用最新版 Edge。');return}
+  if(sessionBackupHandle&&backupSaveReady){await writeFolderBackup(true);return}
+  try{
+    // Open the picker directly while the click is active; start at the folder used last time.
+    let options={id:'serene-plan-backup',mode:'readwrite',startIn:sessionBackupHandle||'desktop'},handle;
+    try{handle=await window.showDirectoryPicker(options)}
+    catch(e){
+      if(e.name==='AbortError')return;
+      if(!sessionBackupHandle)throw e;
+      handle=await window.showDirectoryPicker({id:'serene-plan-backup',mode:'readwrite'});
+    }
+    sessionBackupHandle=handle;backupSaveReady=false;updateBackupButton(false);
+    try{await setBackupHandle(handle)}catch(e){console.warn('文件夹位置记忆失败',e)}
+    await writeFolderBackup(true)
+  }catch(e){backupSaveReady=false;updateBackupButton(false);if(e.name!=='AbortError')toast('无法保存：'+e.message)}
+}
+function projectName(id){let p=projects.find(x=>x.id===id);return p?p.name:''}
+function refreshProjectOptions(){let options='<option value="">无所属项目</option>'+projects.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');let q=$('#quick-project'),e=$('#edit-project');let qv=q?q.value:'',ev=e?e.value:'';if(q){q.innerHTML=options;q.value=projects.some(p=>p.id===qv)?qv:''}if(e){e.innerHTML=options;e.value=projects.some(p=>p.id===ev)?ev:''}renderProjectDropdown()}
+function renderProjectDropdown(){let q=$('#quick-project'),selectedId=q?q.value:'',box=$('#project-dropdown-list');if(!box)return;let rows=[`<button class="project-option ${!selectedId?'active':''}" data-project-select=""><span class="project-option-name">无所属项目</span></button>`].concat(projects.map(p=>`<button class="project-option ${selectedId===p.id?'active':''}" data-project-select="${p.id}"><span class="project-option-name">${escapeHTML(p.name)}</span><span class="project-option-delete" data-project-delete="${p.id}" title="删除项目">×</span></button>`));box.innerHTML=rows.join('');let label=$('#quick-project-label');if(label)label.textContent=projectName(selectedId)||'选择项目';box.querySelectorAll('[data-project-select]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-project-delete]'))return;q.value=b.dataset.projectSelect;renderProjectDropdown();closeProjectDropdown()});box.querySelectorAll('[data-project-delete]').forEach(b=>b.onclick=e=>{e.stopPropagation();deleteProject(b.dataset.projectDelete)})}
+function renderProjects(){renderProjectDropdown()}
+function addProject(nameInput){let input=nameInput||$('#inline-project-name'),name=input.value.trim();if(!name){input.focus();return}if(projects.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('项目名称已存在');return}let item={id:crypto.randomUUID(),name,created:Date.now()};projects.push(item);input.value='';save();refreshProjectOptions();$('#quick-project').value=item.id;renderProjectDropdown();$('#project-create-form').classList.remove('show');toast('项目已新增')}
+function deleteProject(id){projects=projects.filter(p=>p.id!==id);tasks.forEach(t=>{if(t.projectId===id)t.projectId=''});if($('#quick-project').value===id)$('#quick-project').value='';save();refreshProjectOptions();render();toast('项目已删除，任务已取消关联')}
+function closeProjectDropdown(){$('#project-dropdown').classList.remove('show');$('#project-create-form').classList.remove('show')}
+function fmtDate(s){if(!s)return '无日期';let d=new Date(s+'T00:00:00'),t=new Date(today()+'T00:00:00'),n=new Date(t);n.setDate(n.getDate()+1);if(d.getTime()==t.getTime())return '今天';if(d.getTime()==n.getTime())return '明天';return `${d.getMonth()+1}月${d.getDate()}日`}
+// Work calendar: 2026 State Council holiday schedule; manual overrides take priority.
+const calendarSource='https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm';
+const holidayRanges2026=[['01-01','01-03'],['02-15','02-23'],['04-04','04-06'],['05-01','05-05'],['06-19','06-21'],['09-25','09-27'],['10-01','10-07']];
+const makeup2026=['01-04','02-14','02-28','05-09','09-20','10-10'];
+let calendarOverrides=readJSON(localStorage.getItem('serene_calendar_overrides'),{});
+function isWorkday(date){
+ if(Object.prototype.hasOwnProperty.call(calendarOverrides,date))return calendarOverrides[date]===true;
+ const md=date.slice(5);
+ if(date.startsWith('2026-')){if(makeup2026.includes(md))return true;if(holidayRanges2026.some(([a,b])=>md>=a&&md<=b))return false;}
+ return ![0,6].includes(new Date(date+'T00:00:00').getDay());
+}
+function shiftDay(date,n){let d=new Date(date+'T00:00:00');d.setDate(d.getDate()+n);return localYMD(d)}
+function weekEndWorkday(date){let d=new Date(date+'T00:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));let monday=localYMD(d);for(let i=6;i>=0;i--){let x=shiftDay(monday,i);if(isWorkday(x))return x;}return '';}
+function eligibleDate(date,rule){return rule==='weekday'?isWorkday(date):rule==='weekly_last_workday'?date===weekEndWorkday(date):true;}
+function firstEligible(date,rule){let x=date;for(let i=0;i<740;i++,x=shiftDay(x,1)){if(eligibleDate(x,rule))return x;}return '';}
+function nextDate(date,rule){
+ if(rule==='weekday'||rule==='weekly_last_workday')return firstEligible(shiftDay(date,1),rule);
+ let d=new Date(date+'T00:00:00');
+ if(rule==='daily')d.setDate(d.getDate()+1);
+ if(rule==='weekly')d.setDate(d.getDate()+7);
+ if(rule==='monthly'){let day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);let end=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,end));}
+ if(rule==='monthly_first_friday'){let y=d.getFullYear(),m=d.getMonth()+1;if(m>11){m=0;y++}d=new Date(y,m,1);while(d.getDay()!==5)d.setDate(d.getDate()+1)}
+ return localYMD(d);
+}
+function recurringSources(){return tasks.filter(t=>t.cat==='repeat'&&t.repeat&&t.repeat!=='none'&&!t.parentSeriesId&&t.status!=='paused')}
+function migrateWorkRules(){let changed=false;
+ tasks.filter(t=>t.cat==='repeat'&&!t.parentSeriesId&&t.repeat!=='none').forEach(t=>{
+  if(!t.workCalendarVersion){
+   if(/日报/.test(t.title)&&['daily','weekday','weekly'].includes(t.repeat)){t.repeat='weekday';changed=true;}
+   else if(/周报/.test(t.title)&&t.repeat==='weekly'){t.repeat='weekly_last_workday';changed=true;}
+   t.workCalendarVersion=1;changed=true;
+  }
+  if(['weekday','weekly_last_workday'].includes(t.repeat)&&t.date&&t.status==='open'){
+   let valid=firstEligible(t.date,t.repeat);if(valid&&valid!==t.date){t.date=valid;t.lastGenerated=valid;changed=true;}
+  }
+ });
+ if(changed)save('升级工作日重复规则');
+}
+function generateRecurring(){let generated=0,changed=false,now=today();recurringSources().forEach(src=>{
+ if(!src.date)return;src.seriesId=src.seriesId||src.id;
+ let cursor=src.lastGenerated||src.date;if(!src.lastGenerated){src.lastGenerated=src.date;changed=true;}
+ let guard=0,next=nextDate(cursor,src.repeat);
+ while(next&&next<=now&&guard++<10000){
+  let occurrenceKey=`${src.seriesId}:${next}`,exists=tasks.some(t=>t.occurrenceKey===occurrenceKey||(t.parentSeriesId===src.seriesId&&t.date===next)||(t.id===src.id&&t.date===next));
+  if(!exists){tasks.push({id:crypto.randomUUID(),title:src.title,cat:'repeat',projectId:src.projectId||'',date:next,status:'open',note:src.note||'',time:'',repeat:'none',seriesId:'',parentSeriesId:src.seriesId,occurrenceKey,lastGenerated:'',important:!!src.important,startDate:src.repeat==='monthly_first_friday'?shiftDay(next,-4):'',created:Date.now()});generated++;changed=true;}
+  src.lastGenerated=next;cursor=next;next=nextDate(cursor,src.repeat);changed=true;
+ }
+ });if(changed)save();return generated;}
+function currentOpen(){return tasks.filter(t=>t.status==='open'&&(filter==='all'||(filter==='today'&&t.date===today())||t.cat===filter))}
+function groupName(t){if(!t.date)return '无日期';let d=new Date(t.date+'T00:00:00'),now=new Date(today()+'T00:00:00'),diff=Math.round((d-now)/86400000);if(diff<0)return '逾期';if(diff===0)return '今天';if(diff===1)return '明天';if(diff<=7)return '本周';return '以后'}
+function taskHTML(t){let overdue=t.status==='open'&&t.date&&t.date<today(),paused=t.status==='paused';return `<article class="task ${t.status} ${t.important?'important':''}" style="--cat:${paused?'var(--paused)':colors[t.cat]}" data-id="${t.id}"><button type="button" class="check" title="完成任务"></button><div class="task-body"><div class="task-title">${escapeHTML(t.title)}</div><div class="meta">${t.time?`<span>◷ ${t.time}</span>`:''}${t.repeat!=='none'?'<span>↻ 重复</span>':''}${t.note?'<span>有备注</span>':''}${t.projectId&&projectName(t.projectId)?`<span class="project-tag">▦ ${escapeHTML(projectName(t.projectId))}</span>`:''}</div></div><span class="badge ${paused?'paused-badge':''}">${paused?'已搁置':catNames[t.cat]}</span><span class="date ${overdue?'overdue':''}">${fmtDate(t.date)}</span>${overdue?'<button type="button" class="postpone-btn" title="将日期改为今天">延至今天</button>':''}<button type="button" class="more-btn" title="编辑">•••</button><button type="button" class="star-btn ${t.important?'active':''}" title="${t.important?'取消重点':'标为重点'}" aria-label="${t.important?'取消重点':'标为重点'}">${t.important?'★':'☆'}</button></article>`}
+function render(){
+  let open=currentOpen().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||Number(!!b.important)-Number(!!a.important)||a.created-b.created);
+  let paused=tasks.filter(t=>t.status==='paused'&&(filter==='all'||t.cat===filter)).sort((a,b)=>(b.pausedAt||0)-(a.pausedAt||0));
+  let area=$('#task-area'),main='';
+  if(view==='list'){
+    if(open.length)main+=`<section class="section">${open.map(taskHTML).join('')}</section>`;
+    if(paused.length)main+=`<section class="section paused-section"><div class="section-head">搁置<span class="num">${paused.length}</span></div>${paused.map(taskHTML).join('')}</section>`;
+  }else{
+    let names=['逾期','今天','无日期','明天','本周','以后'];
+    main=names.map(n=>{let list=open.filter(t=>groupName(t)===n);return list.length?`<section class="section"><div class="section-head">${n}<span class="num">${list.length}</span></div>${list.map(taskHTML).join('')}</section>`:''}).join('');
+    if(paused.length)main+=`<section class="section paused-section"><div class="section-head">搁置<span class="num">${paused.length}</span></div>${paused.map(taskHTML).join('')}</section>`;
+  }
+  area.innerHTML=main||`<div class="empty"><div class="leaf">🍃</div><b>这里暂时很安静</b><div style="margin-top:7px">写下一件事，让心里少装一点。</div></div>`;
+  let done=tasks.filter(t=>t.status==='done').sort((a,b)=>(b.completed||0)-(a.completed||0));
+  $('#done-count').textContent=done.length;$('#completed-list').innerHTML=done.map(taskHTML).join('');
+  bindTasks();updateCounts()
+}
+// v1.21: capture action clicks at document level before card/layout handlers can intercept them.
+function bindTasks(){
+  if(document.documentElement.dataset.taskActionsBound==='1')return;
+  document.documentElement.dataset.taskActionsBound='1';
+  document.addEventListener('click',e=>{
+    const action=e.target.closest('.check,.postpone-btn,.more-btn,.star-btn');
+    if(!action)return;
+    const task=action.closest('.task');
+    if(!task)return;
+    e.preventDefault();
+    e.stopPropagation();
+    const id=task.dataset.id;
+    if(action.classList.contains('check'))completeTask(id);
+    else if(action.classList.contains('postpone-btn'))moveToToday(id);
+    else if(action.classList.contains('more-btn'))openDrawer(id);
+    else if(action.classList.contains('star-btn'))toggleImportant(id);
+  },true);
+  document.addEventListener('click',e=>{
+    const body=e.target.closest('.task-body');
+    if(!body)return;
+    const task=body.closest('.task');
+    if(task)openDrawer(task.dataset.id);
+  });
+}
+function toggleImportant(id){let t=tasks.find(x=>x.id===id);if(!t)return;t.important=!t.important;save();render();toast(t.important?'已标为重点':'已取消重点')}
+function moveToToday(id){let t=tasks.find(x=>x.id===id);if(!t||t.status==='done'||!t.date||t.date>=today())return;t.date=today();save();render();toast('已延至今天')}
+function completeTask(id){let t=tasks.find(x=>x.id===id);if(t.status==='done'){t.status='open';delete t.completed}else{t.status='done';t.completed=Date.now()}save();render()}
+function add(){let title=$('#quick-title').value.trim();if(!title){$('#quick-title').focus();return}let id=crypto.randomUUID(),cat=$('#quick-cat').value,date=$('#quick-date').value,projectId=$('#quick-project').value;tasks.unshift({id,title,cat,date,projectId,status:'open',note:'',time:'',repeat:cat==='repeat'?(/日报/.test(title)?'weekday':/周报/.test(title)?'weekly_last_workday':'weekly'):'none',seriesId:cat==='repeat'?id:'',lastGenerated:cat==='repeat'?date:'',important:false,created:Date.now()});$('#quick-title').value='';migrateWorkRules();save();render();toast('已放进计划里')}
+function openDrawer(id){selected=id;let t=tasks.find(x=>x.id===id);$('#edit-title').value=t.title;$('#edit-cat').value=t.cat==='repeat'?'work':t.cat;refreshProjectOptions();$('#edit-project').value=t.projectId||'';$('#edit-date').value=t.date||'';$('#edit-time').value=t.time||'';$('#edit-repeat').value=t.repeat||'none';$('#edit-note').value=t.note||'';$('#pause-task').textContent=t.status==='paused'?'恢复任务':'搁置';toggleFields();$('#drawer').classList.add('show');$('#backdrop').classList.add('show')}
+function closeDrawer(){$('#drawer').classList.remove('show');$('#backdrop').classList.remove('show');selected=null}
+function toggleFields(){let c=$('#edit-cat').value;$('#meeting-time-wrap').style.display=c==='meeting'?'block':'none';$('#repeat-wrap').style.display='none';$('#repeat-help').style.display='none';$('#date-label').textContent=c==='repeat'?'首次生成日期':'预计日期'}
+function updateCounts(){let o=tasks.filter(t=>t.status==='open');$('#count-all').textContent=o.length;$('#count-today').textContent=o.filter(t=>t.date===today()).length;['work','meeting','repeat'].forEach(c=>$('#count-'+c).textContent=o.filter(t=>t.cat===c).length);let todayTasks=tasks.filter(t=>t.date===today()),done=todayTasks.filter(t=>t.status==='done').length,total=todayTasks.length,open=total-done,percent=total?Math.round(done/total*100):0;$('#workload-total').textContent=total;$('#workload-open').textContent=open;$('#workload-done').textContent=done;$('#workload-summary').textContent=total?`已完成 ${percent}%`:'今天暂无任务';$('#workload-bar').style.width=percent+'%'}
+function escapeHTML(s){return s.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function toast(s){let x=$('#toast');x.textContent=s;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1800)}
+$('#add-btn').onclick=add;$('#quick-title').onkeydown=e=>{if(e.key==='Enter')add()};
+$('#nav').onclick=e=>{let b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;$$('#nav button').forEach(x=>x.classList.toggle('active',x===b));$('#page-title').textContent=titles[filter];$('#gentle-line').textContent=lines[Math.floor(Math.random()*lines.length)];render()};
+$$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;$$('[data-view]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('#completed-toggle').onclick=()=>{doneOpen=!doneOpen;$('#completed-list').classList.toggle('hidden',!doneOpen);$('#arrow').classList.toggle('open',doneOpen)};
+$('#close-drawer').onclick=$('#backdrop').onclick=closeDrawer;$('#edit-cat').onchange=toggleFields;
+$('#save-task').onclick=()=>{let t=tasks.find(x=>x.id===selected);let oldRule=t.repeat,oldDate=t.date;t.title=$('#edit-title').value.trim()||t.title;t.cat=(t.ruleId||t.parentSeriesId)?'repeat':$('#edit-cat').value;t.projectId=$('#edit-project').value;t.date=$('#edit-date').value;t.time=t.cat==='meeting'?$('#edit-time').value:'';t.repeat='none';t.note=$('#edit-note').value.trim();t.workCalendarVersion=1;if(['weekday','weekly_last_workday'].includes(t.repeat)&&t.date)t.date=firstEligible(t.date,t.repeat);if(oldRule!==t.repeat||oldDate!==t.date)t.lastGenerated=t.date;if(t.cat==='repeat'&&t.repeat!=='none'){t.seriesId=t.seriesId||t.parentSeriesId||t.id;t.lastGenerated=t.lastGenerated||t.date}else{t.seriesId='';t.lastGenerated=''}save();generateRecurring();render();closeDrawer();toast('修改已保存')};
+$('#pause-task').onclick=()=>{let t=tasks.find(x=>x.id===selected);if(!t)return;if(t.status==='paused'){t.status='open';delete t.pausedAt;toast('任务已恢复')}else{t.status='paused';t.pausedAt=Date.now();toast('任务已搁置')}save();render();closeDrawer()};
+$('#delete-task').onclick=()=>{tasks=tasks.filter(x=>x.id!==selected);save();render();closeDrawer();toast('任务已删除')};
+function exportPayload(){return backupPayload()}
+$('#export-btn').onclick=()=>{let payload=backupPayload(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='听风_AI协作备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast('JSON 已导出，可直接发给 AI')};
+let importMode='replace';
+$('#import-btn').onclick=()=>$('#import-modal').classList.add('show');
+$('#backup-btn').onclick=configureBackup;
+$('#modal-close').onclick=()=>$('#import-modal').classList.remove('show');
+$('#import-modal').onclick=e=>{if(e.target.id==='import-modal')$('#import-modal').classList.remove('show')};
+$$('[data-mode]').forEach(b=>b.onclick=()=>{importMode=b.dataset.mode;$('#import-modal').classList.remove('show');$('#file-input').click()});
+function normalizeTask(x){if(!x||typeof x!=='object'||!String(x.title||'').trim())return null;let cats=['work','meeting','repeat'],statuses=['open','done','paused'],repeats=['none','daily','weekday','weekly','monthly','monthly_first_friday','weekly_last_workday'];let date=/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:'';return {id:String(x.id||crypto.randomUUID()),title:String(x.title).trim(),cat:cats.includes(x.cat)?x.cat:'work',projectId:String(x.projectId||''),date,status:statuses.includes(x.status)?x.status:'open',note:String(x.note||''),time:/^\d{2}:\d{2}$/.test(x.time||'')?x.time:'',repeat:repeats.includes(x.repeat)?x.repeat:'none',seriesId:String(x.seriesId||''),parentSeriesId:String(x.parentSeriesId||''),occurrenceKey:String(x.occurrenceKey||''),lastGenerated:/^\d{4}-\d{2}-\d{2}$/.test(x.lastGenerated||'')?x.lastGenerated:'',startDate:/^\d{4}-\d{2}-\d{2}$/.test(x.startDate||'')?x.startDate:'',ruleId:String(x.ruleId||''),workCalendarVersion:Number(x.workCalendarVersion)||0,important:!!x.important,created:Number(x.created)||Date.now(),...(x.completed?{completed:Number(x.completed)}:{}),...(x.pausedAt?{pausedAt:Number(x.pausedAt)}:{})}}
+$('#file-input').onchange=e=>{let f=e.target.files[0];e.target.value='';if(!f)return;let r=new FileReader();r.onload=()=>{try{let raw=JSON.parse(r.result),arr=Array.isArray(raw)?raw:raw.tasks;if(!Array.isArray(raw)&&Array.isArray(raw.projects)){projects=raw.projects.filter(p=>p&&String(p.name||'').trim()).map(p=>({id:String(p.id||crypto.randomUUID()),name:String(p.name).trim(),created:Number(p.created)||Date.now()}))}if(!Array.isArray(arr))throw Error('missing tasks');let clean=arr.map(normalizeTask).filter(Boolean);if(!clean.length&&arr.length)throw Error('invalid tasks');if(importMode==='merge'){let map=new Map(tasks.map(t=>[t.id,t]));clean.forEach(t=>map.set(t.id,t));tasks=[...map.values()]}else tasks=clean;if(Array.isArray(raw.recurringRules)){let incoming=raw.recurringRules.filter(r=>r&&r.id&&r.title&&r.startDate);recurringRules=importMode==='merge'?[...new Map([...recurringRules,...incoming].map(r=>[r.id,r])).values()]:incoming;}if(raw.calendarOverrides&&typeof raw.calendarOverrides==='object'&&!Array.isArray(raw.calendarOverrides)){calendarOverrides=Object.fromEntries(Object.entries(raw.calendarOverrides).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof v==='boolean'));localStorage.setItem('serene_calendar_overrides',JSON.stringify(calendarOverrides));}migrateWorkRules();save();refreshProjectOptions();generateRecurring();render();toast(`已${importMode==='merge'?'合并':'导入'} ${clean.length} 条任务`)}catch(err){alert('无法导入：JSON 格式或任务字段不符合要求。\n\n建议先使用“听风”导出的 JSON 交给 AI 修改，再导入。')}};r.readAsText(f)};
+$('#project-picker-trigger').onclick=e=>{e.stopPropagation();$('#project-dropdown').classList.toggle('show');renderProjectDropdown()};
+$('#project-dropdown').onclick=e=>e.stopPropagation();
+$('#project-create-entry').onclick=()=>{$('#project-create-form').classList.add('show');$('#inline-project-name').focus()};
+$('#inline-project-save').onclick=()=>addProject($('#inline-project-name'));
+$('#inline-project-name').onkeydown=e=>{if(e.key==='Enter')addProject($('#inline-project-name'));if(e.key==='Escape')$('#project-create-form').classList.remove('show')};
+document.addEventListener('click',closeProjectDropdown);
+
+let recurringRules=readJSON(localStorage.getItem('serene_rules'),null);
+if(!Array.isArray(recurringRules))recurringRules=[];
+let editingRule=null;
+function validRule(r){return r&&typeof r.id==='string'&&typeof r.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.startDate)&&['daily','weekday','weekly','weekly_last_workday','monthly','monthly_first_friday'].includes(r.repeat);}
+migrateWorkRules=function(){let changed=false;
+ tasks.forEach(t=>{if(t.cat==='repeat'&&t.repeat&&t.repeat!=='none'&&!t.parentSeriesId&&t.date){
+  if(!recurringRules.some(r=>r.id===(t.seriesId||t.id))){recurringRules.push({id:t.seriesId||t.id,title:t.title,projectId:t.projectId||'',repeat:/日报/.test(t.title)?'weekday':/周报/.test(t.title)?'weekly_last_workday':t.repeat,startDate:t.date,lastGenerated:t.lastGenerated||t.date,enabled:t.status!=='paused',note:t.note||'',important:!!t.important});}
+  t.ruleId=t.seriesId||t.id;t.occurrenceKey=t.occurrenceKey||`${t.ruleId}:${t.date}`;changed=true;
+ }
+ if(t.repeat!=='none'){t.repeat='none';t.seriesId='';t.lastGenerated='';changed=true;}
+ });
+ if(!recurringRules.length&&!localStorage.getItem('serene_rules'))recurringRules=initialPlan.recurringRules.map(r=>({...r}));
+ if(changed)save('分离重复规则与任务');
+};
+function ruleDue(r,date){if(date<r.startDate)return false;
+ let d=new Date(date+'T00:00:00'),a=new Date(r.startDate+'T00:00:00');
+ if(r.repeat==='daily')return true;
+ if(r.repeat==='weekday')return isWorkday(date);
+ if(r.repeat==='weekly_last_workday')return date===weekEndWorkday(date);
+ if(r.repeat==='weekly')return d.getDay()===a.getDay();
+ if(r.repeat==='monthly')return d.getDate()===Math.min(a.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate());
+ if(r.repeat==='monthly_first_friday')return d.getDay()===5&&d.getDate()<=7;
+ return false;
+}
+function nextRuleDue(r){let x=shiftDay(r.lastGenerated||shiftDay(r.startDate,-1),1);if(x<today())x=today();for(let i=0;i<740;i++,x=shiftDay(x,1))if(ruleDue(r,x))return x;return '';}
+generateRecurring=function(){let generated=0,changed=false,now=today();
+ recurringRules.filter(r=>r.enabled!==false&&validRule(r)).forEach(r=>{
+  // v1.19: only evaluate today. Missed dates are acknowledged, never backfilled.
+  if(r.lastGenerated===now)return;
+  if(ruleDue(r,now)){
+   let key=`${r.id}:${now}`;
+   let exists=tasks.some(t=>t.occurrenceKey===key||((t.ruleId===r.id||t.parentSeriesId===r.id||t.id===r.id)&&t.date===now));
+   if(!exists){tasks.push({id:crypto.randomUUID(),title:r.title,cat:'repeat',projectId:r.projectId||'',date:now,status:'open',note:r.note||'',time:'',repeat:'none',seriesId:'',lastGenerated:'',ruleId:r.id,parentSeriesId:r.id,occurrenceKey:key,important:!!r.important,startDate:r.repeat==='monthly_first_friday'?shiftDay(now,-4):'',created:Date.now()});generated++;}
+  }
+  r.lastGenerated=now;changed=true;
+ });if(changed)save('重复规则检查生成');return generated;
+};
+const cycleNames={daily:'每天',weekday:'每个工作日',weekly:'每周固定星期',weekly_last_workday:'每周最后一个工作日',monthly:'每月固定日期',monthly_first_friday:'每月第一周周五'};
+function renderRules(){let panel=$('#rules-panel');panel.style.display=filter==='repeat'?'block':'none';$('#rules-list').innerHTML=recurringRules.map(r=>`<div style="border-top:1px solid var(--line);padding:12px 0"><b>${escapeHTML(r.title)}</b><div style="font-size:12px;color:var(--muted);margin:6px 0">${cycleNames[r.repeat]||r.repeat} · ${r.enabled===false?'已暂停':'启用'}<br>下次：${r.enabled===false?'暂停中':nextRuleDue(r)||'待检查'}</div><button class="secondary" data-rule-edit="${r.id}">编辑</button> <button class="secondary" data-rule-toggle="${r.id}">${r.enabled===false?'恢复':'暂停'}</button> <button class="danger" data-rule-delete="${r.id}">删除</button></div>`).join('')||'<p>暂无规则</p>';
+ $$('[data-rule-edit]').forEach(b=>b.onclick=()=>openRule(b.dataset.ruleEdit));
+ $$('[data-rule-toggle]').forEach(b=>b.onclick=()=>{let r=recurringRules.find(x=>x.id===b.dataset.ruleToggle);r.enabled=r.enabled===false;r.lastGenerated=today();save('暂停或恢复规则');render();toast(r.enabled?'已恢复，从下一次开始生成':'已暂停，已有任务保留');});
+ $$('[data-rule-delete]').forEach(b=>b.onclick=()=>{if(!confirm('删除规则将停止后续生成，已有任务保留。是否删除？'))return;recurringRules=recurringRules.filter(r=>r.id!==b.dataset.ruleDelete);save('删除重复规则');render();});
+}
+const originalRender=render;render=function(){originalRender();renderRules();};
+function openRule(id){editingRule=id||null;let r=recurringRules.find(x=>x.id===id);$('#rule-title').value=r?r.title:'';$('#rule-start').value=r?r.startDate:today();$('#rule-cycle').value=r?r.repeat:'weekday';$('#rule-project').innerHTML='<option value="">无所属项目</option>'+projects.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');$('#rule-project').value=r?r.projectId||'':'';$('#rule-modal').classList.add('show');}
+$('#new-rule').onclick=()=>openRule();$('#rule-cancel').onclick=()=>$('#rule-modal').classList.remove('show');
+$('#rule-save').onclick=()=>{let title=$('#rule-title').value.trim(),start=$('#rule-start').value;if(!title||!start){toast('请填写名称和开始日期');return;}
+ let r=recurringRules.find(x=>x.id===editingRule),cycle=$('#rule-cycle').value;
+ if(r){let scheduleChanged=r.repeat!==cycle||r.startDate!==start;if(scheduleChanged){generateRecurring();r.lastGenerated=shiftDay(today(),-1);}Object.assign(r,{title,startDate:start,repeat:cycle,projectId:$('#rule-project').value});}
+ else{r={id:crypto.randomUUID(),title,startDate:start,repeat:cycle,projectId:$('#rule-project').value,lastGenerated:'',enabled:true,note:'',important:false};recurringRules.push(r);}
+ save('保存重复规则');let n=generateRecurring();render();$('#rule-modal').classList.remove('show');toast(`规则已保存，本次生成 ${n} 条任务`);
+};
+$('#check-rules').onclick=()=>{let n=generateRecurring();render();toast(`检查完成，本次生成 ${n} 条任务`)};
+
+refreshProjectOptions();$('#quick-date').value=today();setOpeningLine();
+migrateWorkRules();
+let hasPersistentData=Array.isArray(storedTasks)||restoredFromHistory,generatedNow=hasPersistentData?generateRecurring():0;
+render();
+updateBackupButton(false);
+(async()=>{try{let h=await getBackupHandle();if(!h)return;sessionBackupHandle=h;if((await h.queryPermission({mode:'readwrite'}))==='granted')await writeFolderBackup(false)}catch{updateBackupButton(false)}})();
+setInterval(()=>writeFolderBackup(false),30*60*1000);
+if(restoredFromHistory)setTimeout(()=>{save('从历史快照恢复');toast('检测到缓存异常，已从最近快照恢复')},350);else if(generatedNow>0)setTimeout(()=>toast(`已自动生成 ${generatedNow} 条周期任务`),350);
+
+$('#calendar-btn').onclick=()=>{$('#calendar-input').value=Object.entries(calendarOverrides).sort().map(([d,w])=>d+' '+(w?'工作':'休息')).join('\n');$('#calendar-modal').classList.add('show')};
+$('#calendar-close').onclick=()=>$('#calendar-modal').classList.remove('show');
+$('#calendar-save').onclick=()=>{let next={};for(let line of $('#calendar-input').value.split(/\n/)){if(!line.trim())continue;let m=line.trim().match(/^(\d{4}-\d{2}-\d{2})\s+(工作|休息)$/);if(!m||localYMD(new Date(m[1]+'T00:00:00'))!==m[1]){toast('请按“YYYY-MM-DD 工作/休息”填写有效日期');return;}next[m[1]]=m[2]==='工作';}calendarOverrides=next;localStorage.setItem('serene_calendar_overrides',JSON.stringify(next));migrateWorkRules();save('更新工作日历');generateRecurring();render();$('#calendar-modal').classList.remove('show');toast('工作日历已更新')};
+let checkedDay=today();setInterval(()=>{if(today()!==checkedDay){checkedDay=today();migrateWorkRules();generateRecurring();render();}},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){migrateWorkRules();generateRecurring();render();}});
+
+</script>
+</body>
+</html>

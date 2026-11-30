@@ -1,0 +1,22 @@
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local temp
+*.bak
+*.bak_*
+*.orig
+_tmp/
+node_modules/
+
+# Exports produced by the tool itself
+*.xlsx
+*.pdf
+!docs/*.pdf
