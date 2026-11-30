@@ -4,6 +4,8 @@
 
 ![screenshot](docs/screenshot.png)
 
+> **在线体验**：[https://lryxfantasy.github.io/tingfeng-plan/](https://lryxfantasy.github.io/tingfeng-plan/)
+
 ## 它解决什么问题
 
 计划工具最大的敌人是两个：一是「记起来太重」，二是「记了不看」。
