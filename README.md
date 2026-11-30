@@ -1,5 +1,7 @@
 # 听风 · tingfeng-plan
 
+> 这个工具是 **[单文件工具集](https://github.com/lryxFantasy/single-file-tools)** 的一员 —— 四个零依赖、离线可用的单文件 Web 工具，可从这里一次看全：<https://lryxfantasy.github.io/single-file-tools/>
+
 一个安静的日常计划工具。任务、项目、重复规则、工作日日历，全部装在一个 HTML 文件里。
 
 ![screenshot](docs/screenshot.png)
